@@ -92,7 +92,7 @@ impl Identity {
 fn keys_match(key: &KeyPair, cert_der: &[u8]) -> bool {
     use rustls::pki_types::{CertificateDer, PrivateKeyDer, PrivatePkcs8KeyDer};
     let der = PrivateKeyDer::Pkcs8(PrivatePkcs8KeyDer::from(key.serialize_der()));
-    let Ok(signer) = rustls::crypto::ring::default_provider().key_provider.load_private_key(der) else {
+    let Ok(signer) = crate::tls::provider().key_provider.load_private_key(der) else {
         return false;
     };
     rustls::sign::CertifiedKey::new(vec![CertificateDer::from(cert_der.to_vec())], signer).keys_match().is_ok()
