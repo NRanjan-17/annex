@@ -13,7 +13,7 @@ mod trust;
 
 pub use identity::{Identity, display_fingerprint, fingerprint};
 pub use keystore::{KEYCHAIN_SERVICE, KeyStorage};
-pub use tls::{SERVER_NAME, client_config, peer_fingerprint, server_config};
+pub use tls::{SERVER_NAME, client_config, peer_fingerprint, provider as tls_provider, server_config};
 pub use trust::{TrustStore, TrustedPeer};
 
 #[derive(Debug, thiserror::Error)]

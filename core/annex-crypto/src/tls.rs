@@ -21,7 +21,9 @@ use crate::{CryptoError, Identity, fingerprint};
 /// Fixed SNI / subject name. Peers are identified by fingerprint, never by name.
 pub const SERVER_NAME: &str = "annex.local";
 
-fn provider() -> Arc<CryptoProvider> {
+/// Use the same ring provider for device keys, peer TLS and the rendezvous client.
+#[expect(deprecated, reason = "Annex and Quinn use ring, which rustls deprecated for lack of post-quantum support")]
+pub fn provider() -> Arc<CryptoProvider> {
     Arc::new(rustls::crypto::ring::default_provider())
 }
 

@@ -368,8 +368,7 @@ async fn open(server: &str, path: &str) -> Result<Socket, SessionError> {
 
 fn tls_config() -> Result<Arc<rustls::ClientConfig>, SessionError> {
     use rustls_platform_verifier::BuilderVerifierExt;
-    let provider = Arc::new(rustls::crypto::ring::default_provider());
-    let config = rustls::ClientConfig::builder_with_provider(provider)
+    let config = rustls::ClientConfig::builder_with_provider(annex_crypto::tls_provider())
         .with_safe_default_protocol_versions()
         .and_then(|b| b.with_platform_verifier())
         .map_err(|e| SessionError::Violation(format!("tls: {e}")))?
